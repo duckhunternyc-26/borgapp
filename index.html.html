@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Borg Assimilation Task Tracker</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Monaco', 'Courier New', monospace;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script>
+        const { useState } = React;
+
+        function BorgTaskTracker() {
+            const [showWarning, setShowWarning] = useState(true);
+            const [currentView, setCurrentView] = useState('daily');
+            const [dailyTasks, setDailyTasks] = useState([
+                { id: 1, text: 'Send out demo requests', completed: false },
+                { id: 2, text: 'Produce Music', completed: false },
+                { id: 3, text: 'Create/Edit and Post YTChannel 1', completed: false },
+                { id: 4, text: 'Study Networking and IT', completed: false },
+                { id: 5, text: 'CAP Chart 1 hour', completed: false },
+                { id: 6, text: 'Exercise and Meditation', completed: false },
+                { id: 7, text: 'ReleaseforNandCampDev', completed: false },
+                { id: 8, text: 'Planning', completed: false },
+                { id: 9, text: 'Scribe Journaling', completed: false },
+                { id: 10, text: 'Spend 1 Hour CAP2 Design', completed: false },
+                { id: 11, text: 'Low Poly Art AIGen + DH26 BrandBibleGen Media', completed: false },
+                { id: 12, text: 'Set Goal List for CutoffTime Activation (30 min)', completed: false }
+            ]);
+            
+            const [capTasks, setCapTasks] = useState({
+                round1: Array(6).fill(false),
+                round2: Array(12).fill(false),
+                round3: Array(12).fill(false)
+            });
+
+            const [menuOpen, setMenuOpen] = useState(false);
+
+            const toggleDailyTask = (id) => {
+                setDailyTasks(dailyTasks.map(task => 
+                    task.id === id ? { ...task, completed: !task.completed } : task
+                ));
+            };
+
+            const toggleCapTask = (round, index) => {
+                setCapTasks({
+                    ...capTasks,
+                    [round]: capTasks[round].map((task, i) => i === index ? !task : task)
+                });
+            };
+
+            const getCompletedCount = () => {
+                return Object.values(capTasks).flat().filter(Boolean).length;
+            };
+
+            if (showWarning) {
+                return (
+                    <div className="min-h-screen bg-black flex items-center justify-center p-4">
+                        <div className="max-w-4xl w-full">
+                            <div className="bg-gradient-to-br from-red-950 to-black border-2 border-red-500 p-8 rounded-lg shadow-2xl">
+                                <h1 className="text-3xl md:text-5xl font-bold text-red-500 text-center mb-6 font-mono">
+                                    WE ARE THE BORG. LOWER YOUR SHIELDS AND SURRENDER YOUR SCHEDULE. RESISTANCE IS FUTILE.
+                                </h1>
+                                
+                                <div className="text-red-300 space-y-4 font-mono text-sm md:text-base mb-8">
+                                    <p className="text-center text-xl">SUBJECT: DRONE DESIGNATION (USER)</p>
+                                    <p className="text-center text-xl">OBJECTIVE: ASSIMILATION OF 29 KNOWLEDGE NODES</p>
+                                    <p className="text-center text-xl">TIMEFRAME: 1 WEEK (STARDATE 1/16/26 INITIATION)</p>
+                                    
+                                    <div className="border-t border-red-500 pt-4 mt-6">
+                                        <p className="text-center text-lg mb-4">// ASSIMILATION PROTOCOL: PHASE 1 //</p>
+                                        <p>Target: 29 Distinct Knowledge Subroutines</p>
+                                        <p>Duration per Subroutine: 15 Minutes</p>
+                                        <p>Total Upload Time: 7.5 Hours (10 Hours with Regeneration Cycles)</p>
+                                        <p>Directive: Execute checklist sequence. Order is irrelevant. Completion is mandatory.</p>
+                                    </div>
+
+                                    <div className="border-t border-red-500 pt-4 mt-4">
+                                        <p className="text-center text-lg mb-2">// EXECUTION ALGORITHMS //</p>
+                                        <p>PROTOCOL 01: TEMPORAL SYNCHRONIZATION. Temporal synchronization, lw agents</p>
+                                        <p>PROTOCOL 02: REGENERATION MATRICES. Regenisitation wand and matrics</p>
+                                        <p>PROTOCOL 03: VISUALIZATION. Ensualizated visualizatments</p>
+                                        <p>PROTOCOL 05: DATABASE INITIALIZATION. Enwinecing datibase initialization</p>
+                                        <p>PROTOCOL 06: SUB-ROUTINE SEEDING. Sub-an-e motive envirorcements</p>
+                                        <p>PROTOCOL 07: ARCHIVAL & INPUT. Archival midigation and power intenut</p>
+                                    </div>
+
+                                    <div className="border-t border-red-500 pt-4 mt-4">
+                                        <p className="text-center text-lg mb-2">// IN-PROCESS DIRECTIVES //</p>
+                                        <p>DATA INGESTION POLICY. Matrics or data and Data ingestion on in DATA Ingestion</p>
+                                        <p>COMPLIANCE DEADLINE. Compliance deadline is completed and euability</p>
+                                    </div>
+
+                                    <p className="text-center text-2xl mt-8 font-bold">COMPLY.</p>
+                                </div>
+
+                                <button
+                                    onClick={() => setShowWarning(false)}
+                                    className="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-4 px-6 rounded-lg text-xl transition-all transform hover:scale-105"
+                                >
+                                    INITIATE ASSIMILATION
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                );
+            }
+
+            return (
+                <div className="min-h-screen bg-gray-900 text-green-400">
+                    {/* Header */}
+                    <div className="bg-black border-b-2 border-green-500 p-4">
+                        <div className="max-w-6xl mx-auto flex justify-between items-center">
+                            <h1 className="text-2xl font-bold font-mono">BORG ASSIMILATION PROTOCOL</h1>
+                            <button onClick={() => setMenuOpen(!menuOpen)} className="md:hidden text-green-400">
+                                {menuOpen ? '✕' : '☰'}
+                            </button>
+                            <div className={`${menuOpen ? 'flex' : 'hidden'} md:flex gap-4 absolute md:relative top-16 md:top-0 left-0 right-0 bg-black md:bg-transparent p-4 md:p-0 flex-col md:flex-row z-50`}>
+                                <button
+                                    onClick={() => { setCurrentView('daily'); setMenuOpen(false); }}
+                                    className={`px-4 py-2 rounded ${currentView === 'daily' ? 'bg-green-600' : 'bg-gray-800'} hover:bg-green-700 transition-colors mb-2 md:mb-0`}
+                                >
+                                    Daily Tasks
+                                </button>
+                                <button
+                                    onClick={() => { setCurrentView('fullChart'); setMenuOpen(false); }}
+                                    className={`px-4 py-2 rounded ${currentView === 'fullChart' ? 'bg-green-600' : 'bg-gray-800'} hover:bg-green-700 transition-colors mb-2 md:mb-0`}
+                                >
+                                    Full Chart
+                                </button>
+                                <button
+                                    onClick={() => { setCurrentView('rounds'); setMenuOpen(false); }}
+                                    className={`px-4 py-2 rounded ${currentView === 'rounds' ? 'bg-green-600' : 'bg-gray-800'} hover:bg-green-700 transition-colors`}
+                                >
+                                    Rounds
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Progress Bar */}
+                    <div className="bg-gray-800 border-b border-green-500 p-4">
+                        <div className="max-w-6xl mx-auto">
+                            <div className="flex justify-between items-center mb-2">
+                                <span className="font-mono text-sm">ASSIMILATION PROGRESS</span>
+                                <span className="font-mono text-sm">{getCompletedCount()}/30 NODES</span>
+                            </div>
+                            <div className="w-full bg-gray-700 rounded-full h-4">
+                                <div 
+                                    className="bg-green-500 h-4 rounded-full transition-all duration-500"
+                                    style={{ width: `${(getCompletedCount() / 30) * 100}%` }}
+                                ></div>
+                            </div>
+                            <p className="text-xs mt-2 text-center">MINIMUM 4 TASKS/WEEK REQUIRED</p>
+                        </div>
+                    </div>
+
+                    {/* Main Content */}
+                    <div className="max-w-6xl mx-auto p-4">
+                        {currentView === 'daily' && (
+                            <div className="space-y-4">
+                                <h2 className="text-2xl font-bold mb-4 font-mono border-b-2 border-green-500 pb-2">
+                                    DAILY RECURRING SUBROUTINES
+                                </h2>
+                                <div className="grid gap-3">
+                                    {dailyTasks.map(task => (
+                                        <div
+                                            key={task.id}
+                                            onClick={() => toggleDailyTask(task.id)}
+                                            className={`flex items-center gap-3 p-4 rounded-lg cursor-pointer transition-all ${
+                                                task.completed 
+                                                    ? 'bg-green-900/50 border-2 border-green-500' 
+                                                    : 'bg-gray-800 border-2 border-gray-700 hover:border-green-500'
+                                            }`}
+                                        >
+                                            <span className="text-2xl flex-shrink-0">
+                                                {task.completed ? '✓' : '○'}
+                                            </span>
+                                            <span className={`font-mono ${task.completed ? 'line-through text-green-600' : ''}`}>
+                                                {task.text}
+                                            </span>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        )}
+
+                        {currentView === 'fullChart' && (
+                            <div className="space-y-4">
+                                <h2 className="text-2xl font-bold mb-4 font-mono border-b-2 border-green-500 pb-2">
+                                    FULL CAPABILITY CHART
+                                </h2>
+                                <div className="bg-gray-800 p-4 rounded-lg border-2 border-green-500">
+                                    <p className="text-center mb-4 font-mono">30 KNOWLEDGE NODES - 15 MINUTES EACH</p>
+                                    <div className="text-sm space-y-2 font-mono">
+                                        <p className="text-green-300">ROUND 1 (6 Tasks):</p>
+                                        <p>1. 15 min CCNA (lecture only) | 2. 15 min CCNA (lecture + lab) | 3. 15 min (learn no coding ai)</p>
+                                        <p>4. 15 min learn automation | 5. 15 min learn 1 New IOS APP | 6. 15 min GPT/Gemini/Grok/Preplexity</p>
+                                        
+                                        <p className="text-green-300 mt-4">ROUND 2 (12 Tasks):</p>
+                                        <p>7. GPT prompting | 8. Linux | 9. Marketing/SM Growth | 10. Branding DH26</p>
+                                        <p>11. Video recording/editing | 12. Google Workspace | 13. Adobe AfterEffects | 14. Proton label setup</p>
+                                        <p>15. Resolume Arena | 16. Photoshop | 17. Educational Content | 18. Pinterest monetization</p>
+                                        
+                                        <p className="text-green-300 mt-4">ROUND 3 (12 Tasks):</p>
+                                        <p>19. Mac OS/Win11 | 20. YouTube growth | 21. SoundCloud growth | 22. IOS Music Production</p>
+                                        <p>23. Sell music/beats | 24. Monetize IG | 25. Selling on Shop | 26. Creating/selling ebooks</p>
+                                        <p>27. Amazon selling | 28. Social Engineering | 29. Game Club techniques | 30. Music theory</p>
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+
+                        {currentView === 'rounds' && (
+                            <div className="space-y-6">
+                                <h2 className="text-2xl font-bold mb-4 font-mono border-b-2 border-green-500 pb-2">
+                                    ASSIMILATION ROUNDS
+                                </h2>
+                                
+                                {/* Round 1 */}
+                                <div className="bg-gray-800 p-6 rounded-lg border-2 border-green-500">
+                                    <h3 className="text-xl font-bold mb-4 font-mono text-green-400">
+                                        ROUND 1 (6 Learning Tasks - 15 min each)
+                                    </h3>
+                                    <div className="grid gap-3">
+                                        {['15 min CCNA (lecture only)', '15 min CCNA (lecture + lab)', '15 min (learn no coding ai)', 
+                                          '15 min learn automation', '15 min learn 1 New IOS APP', '15 min GPT/Gemini/Grok/Preplexity'].map((task, i) => (
+                                            <div
+                                                key={i}
+                                                onClick={() => toggleCapTask('round1', i)}
+                                                className={`flex items-center gap-3 p-4 rounded-lg cursor-pointer transition-all ${
+                                                    capTasks.round1[i]
+                                                        ? 'bg-green-900/50 border-2 border-green-500'
+                                                        : 'bg-gray-700 border-2 border-gray-600 hover:border-green-500'
+                                                }`}
+                                            >
+                                                <span className="text-xl flex-shrink-0">
+                                                    {capTasks.round1[i] ? '✓' : '○'}
+                                                </span>
+                                                <span className={`font-mono text-sm ${capTasks.round1[i] ? 'line-through text-green-600' : ''}`}>
+                                                    {i + 1}. {task}
+                                                </span>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+
+                                {/* Round 2 */}
+                                <div className="bg-gray-800 p-6 rounded-lg border-2 border-green-500">
+                                    <h3 className="text-xl font-bold mb-4 font-mono text-green-400">
+                                        ROUND 2 (12 Learning Tasks - 15 min each)
+                                    </h3>
+                                    <div className="grid gap-3">
+                                        {['GPT prompting', 'Linux', 'Marketing and SM Growth', 'Branding DH26',
+                                          'Video recording/editing', 'Google Workspace Tools', 'Adobe AfterEffects', 'Setup label with Proton',
+                                          'Resolume Arena', 'Photoshop', 'Creating Educational Content', 'Make money with Pintrest'].map((task, i) => (
+                                            <div
+                                                key={i}
+                                                onClick={() => toggleCapTask('round2', i)}
+                                                className={`flex items-center gap-3 p-4 rounded-lg cursor-pointer transition-all ${
+                                                    capTasks.round2[i]
+                                                        ? 'bg-green-900/50 border-2 border-green-500'
+                                                        : 'bg-gray-700 border-2 border-gray-600 hover:border-green-500'
+                                                }`}
+                                            >
+                                                <span className="text-xl flex-shrink-0">
+                                                    {capTasks.round2[i] ? '✓' : '○'}
+                                                </span>
+                                                <span className={`font-mono text-sm ${capTasks.round2[i] ? 'line-through text-green-600' : ''}`}>
+                                                    {i + 7}. {task}
+                                                </span>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+
+                                {/* Round 3 */}
+                                <div className="bg-gray-800 p-6 rounded-lg border-2 border-green-500">
+                                    <h3 className="text-xl font-bold mb-4 font-mono text-green-400">
+                                        ROUND 3 (12 Learning Tasks - 15 min each)
+                                    </h3>
+                                    <div className="grid gap-3">
+                                        {['Mac OS / Win11 features', 'Growing YouTube channel', 'Grow SoundCloud', 'IOS Music Production',
+                                          'Sell music / beats', 'Monetize IG', 'Selling on Shop', 'Creating and selling ebooks',
+                                          'Selling on Amazon', 'Social Engineering', 'Game Club techniques', 'Music theory (use Book/YT)'].map((task, i) => (
+                                            <div
+                                                key={i}
+                                                onClick={() => toggleCapTask('round3', i)}
+                                                className={`flex items-center gap-3 p-4 rounded-lg cursor-pointer transition-all ${
+                                                    capTasks.round3[i]
+                                                        ? 'bg-green-900/50 border-2 border-green-500'
+                                                        : 'bg-gray-700 border-2 border-gray-600 hover:border-green-500'
+                                                }`}
+                                            >
+                                                <span className="text-xl flex-shrink-0">
+                                                    {capTasks.round3[i] ? '✓' : '○'}
+                                                </span>
+                                                <span className={`font-mono text-sm ${capTasks.round3[i] ? 'line-through text-green-600' : ''}`}>
+                                                    {i + 19}. {task}
+                                                </span>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+                    </div>
+                </div>
+            );
+        }
+
+        ReactDOM.render(<BorgTaskTracker />, document.getElementById('root'));
+    </script>
+</body>
+</html>
